@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trevel RP - Normativa</title>
+<link rel="icon" href="Trevel.png" type="image/png" />
+
+<!-- Fuente elegante -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+<!-- Iconos -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+
+<style>
+  .creador-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  width: 220px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+/* Fondo de partículas */
+.creador-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(186,85,255,0.6) 2px, transparent 2px),
+                    radial-gradient(circle, rgba(255,0,255,0.5) 2px, transparent 2px),
+                    radial-gradient(circle, rgba(138,43,226,0.6) 2px, transparent 2px);
+  background-size: 80px 80px, 100px 100px, 120px 120px;
+  background-position: 0 0, 40px 60px, 80px 20px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: moveParticles 12s linear infinite;
+  z-index: 0;
+}
+
+.creador-card:hover::before {
+  opacity: 1;
+}
+
+@keyframes moveParticles {
+  0% {
+    background-position: 0 0, 40px 60px, 80px 20px;
+  }
+  50% {
+    background-position: 60px 40px, 80px 20px, 20px 80px;
+  }
+  100% {
+    background-position: 0 0, 40px 60px, 80px 20px;
+  }
+}
+
+.creador-card h3,
+.creador-card .rol {
+  position: relative;
+  z-index: 1; /* El texto siempre encima */
+}
+
+.creador-card:hover::before {
+  opacity: 1;
+}
+
+@keyframes particlesMove {
+  0% {
+    background-position: 0 0, 20px 20px, 10px 30px;
+  }
+  100% {
+    background-position: 40px 40px, 60px 60px, 50px 70px;
+  }
+}
+
+.creador-card h3, 
+.creador-card .rol {
+  position: relative;
+  z-index: 1; /* para que el texto quede encima del fondo */
+}
+
+  .creadores-grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.creador-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  width: 220px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.creador-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 18px rgba(255, 219, 255, 0.6);
+}
+
+.creador-card h3 {
+  font-size: 20px;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.creador-card .rol {
+  font-size: 14px;
+  color: #d1b3ff;
+}
+
+  .normas-lista li {
+  margin-bottom: 1.2em; /* espacio entre reglas */
+}
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background: linear-gradient(120deg, #2e005f, #5d00b3);
+    color: white;
+    overflow-x: hidden;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #5d00b3, #2e005f);
+    padding: 10px 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  nav img {
+  height: 50px;
+  transition: transform 0.5s ease, filter 0.5s ease, box-shadow 0.5s ease;
+}
+
+nav img:hover {
+  transform: scale(1.15) rotate(5deg);
+  filter: brightness(1.2);
+  box-shadow: 0 0 25px rgba(255, 219, 255, 0.7);
+}
+
+  nav img {
+    height: 50px;
+    filter: drop-shadow(0 0 5px #6a0dad);
+    box-shadow: inset 0 0 10px #7b1fa2;
+    transition: transform 1.5s ease;
+    transform-origin: center;
+  }
+
+  nav img:hover {
+    transform: rotate(180deg);
+  }
+
+  .menu button {
+  position: relative;
+  overflow: hidden; /* Para que el brillo no se salga */
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.menu button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  transform: skewX(-25deg);
+}
+
+.menu button:hover::before {
+  animation: shine 0.8s forwards;
+}
+
+@keyframes shine {
+  0% {
+    left: -75%;
+  }
+  100% {
+    left: 125%;
+  }
+}
+
+  .menu {
+    display: flex;
+    gap: 20px;
+  }
+
+  .menu button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .menu button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+  }
+
+  .panel {
+    max-width: 900px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6);
+    display: none;
+    animation: fadeIn 0.5s ease forwards;
+    min-height: 320px;
+  }
+
+  .panel h2 {
+    margin-bottom: 15px;
+    font-size: 28px;
+    color: #ffdbff;
+  }
+
+  .panel p,
+  .panel ul {
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .panel ul {
+    margin-top: 15px;
+    list-style: inside disc;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  #discord-btn {
+    max-width: 900px;
+    margin: 20px auto 60px auto;
+    background: rgba(93, 0, 179, 0.8);
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    gap: 10px;
+    font-size: 18px;
+    width: fit-content;
+    box-shadow: 0 0 15px #a366ff;
+    transition: background-color 0.3s ease;
+    color: white;
+  }
+
+  #discord-btn:hover {
+    background: rgba(163, 102, 255, 0.9);
+  }
+
+  #discord-btn i {
+    font-size: 26px;
+    transition: color 0.3s ease;
+  }
+
+  #discord-btn:hover i {
+    color: #fff;
+    text-shadow: 0 0 8px #e0caff;
+  }
+
+  .book {
+    position: relative;
+    background: #23004b;
+    width: 700px;
+    max-width: 90vw;
+    height: 320px;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow:
+      10px 10px 20px rgba(0,0,0,0.7),
+      inset 0 0 15px rgba(150, 50, 200, 0.7);
+    padding: 20px 30px;
+    color: #ddd;
+    font-size: 16px;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  .page {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    right: 30px;
+    bottom: 20px;
+    overflow-y: auto;
+    line-height: 1.6;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease;
+  }
+
+  .page.hidden {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    z-index: 0;
+  }
+
+  .book-controls {
+    margin-top: 15px;
+    text-align: center;
+  }
+
+  .book-controls button {
+    background: #5d00b3;
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 8px 18px;
+    margin: 0 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #a366ff;
+    transition: background-color 0.3s ease;
+  }
+
+  .book-controls button:hover:not(:disabled) {
+    background: #7e33ff;
+  }
+
+  .book-controls button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+</style>
+</head>
+<body>
+
+  <nav>
+    <img src="assets/Trevel.png" alt="Trevel RP Logo" />
+    <div class="menu">
+      <button onclick="mostrar('bienvenida')"><i class="fa-solid fa-house"></i> Bienvenida</button>
+      <button onclick="mostrar('reglas')"><i class="fa-solid fa-shield-halved"></i> Reglas</button>
+      <button onclick="mostrar('normativa')"><i class="fa-solid fa-book"></i> Normativa</button>
+      <button onclick="mostrar('comandos')"><i class="fa-solid fa-terminal"></i> Comandos</button>
+      <button onclick="mostrar('creadores')"><i class="fa-solid fa-user-pen"></i> Creadores</button>
+    </div>
+  </nav>
+
+  <div id="bienvenida" class="panel">
+    <h2 style="text-align:center;">Bienvenid@</h2>
+    <p>
+      Trevel RP se distingue por ofrecer sistemas únicos y personalizados, desarrollados con una clara identidad colombiana. Cada detalle del servidor, desde la ambientación hasta las mecánicas de juego, está pensado para reflejar nuestra cultura y forma de vida, creando una experiencia inmersiva y cercana.
+    </p>
+    <p>
+      Nuestro enfoque busca que cada jugador sienta que forma parte de un entorno vivo, justo y divertido, donde la comunidad y la interacción son el corazón de la experiencia. Con un desarrollo constante y una dedicación por mantener la autenticidad, Trevel RP se posiciona como el lugar ideal para vivir el roleplay con sabor colombiano.
+    </p>
+  </div>
+
+  <div id="reglas" class="panel">
+    <h2 style="text-align:center;">Reglas Básicas Del Servidor</h2>
+    <ul>
+      <li>Respeta a todos los jugadores y miembros del staff.</li>
+      <li>No abuses de bugs.</li>
+      <li>Evita el uso de lenguaje ofensivo o discriminatorio.</li>
+      <li>Mantén el roleplay en todo momento, evitando el metagaming.</li>
+      <li>Prohíbe el uso de cheats o hacks de cualquier tipo.</li>
+      <li>Reporta cualquier problema a la administración mediante /DUDA.</li>
+    </ul>
+  </div>
+
+  <div id="normativa" class="panel">
+    <h2 style="text-align:center;">Normativa Completa</h2>
+    <div class="book">
+      <div class="page" id="page-0">
+        <h2 style="text-align:center;">INVENTARIO</h2>
+
+
+ <h3> Pagina 1:</h3>
+        <ul>
+        <li>1: Se permite llevar un máximo de 12 cargadores en conjunto, sin importar el tipo de arma a la que pertenezcan.</li>
+
+        <li>2: Solo se puede portar 1 chaleco puesto y un máximo de 3 adicionales dentro de la mochila.</li>
+
+        <li>3: El límite para elementos de curación es de 6 unidades en total.</li>
+
+        <li>4: El incumplimiento de estas norma será sancionado como (PG).</li> 
+      </ul>
+      </div>
+      <div class="page hidden" id="page-1">
+         <h2 style="text-align:center;">ROBO A PERSONAS</h2>
+        <h3> Pagina 2:</h3>
+        <ul>
+        <li> 1: Los robos a otros jugadores solo podrán realizarse si hay al menos 2 policías activos en servicio. En ausencia de policías, queda prohibido efectuar robos o cualquier actividad ilegal.</li> 
+
+        <li> 2: La víctima podrá ser retenida en el lugar del robo por un máximo de 30 minutos, con o sin intención de robo. Cumplido este tiempo, deberá ser liberada inmediatamente.</li> 
+
+        <li> 3: Para poder realizar robos o portar armas, el jugador debe contar con un mínimo de 15 horas de juego. De lo contrario, no estará autorizado para efectuar robos ni actos ilegales.</li> 
+
+        <li> 4: No está permitido robar a jugadores que tengan menos de 10 horas de juego. Antes de intentar un robo, se debe consultar a un miembro del staff para verificar la información del jugador. No respetar esta regla será considerado abuso de jugadores novatos (NA).</li> 
+
+        <li> 5: Está prohibido usar armas largas como AK-47 para robar, así como emplear vehículos deportivos de alta gama para estos actos. El uso de estas armas y vehículos en robos será sancionado como no roleplay (NIP).</li> 
+
+        <li> 6: El uso de armas tipo AK-47 y M4 queda reservado únicamente para enfrentamientos o roles avanzados, no para robos comunes.</li> 
+
+        <li> 7: En toda acción delictiva, se debe representar claramente tanto el inicio como la finalización del robo. Si alguno de estos momentos no se realiza correctamente, el rol será inválido y podrá ser reportado.</li> 
+
+        <li> 8: Solo se podrá sustraer hasta el 50% del dinero que tenga la víctima, aplicando la misma regla a los objetos, excepto llaves.</li> 
+
+        <li> 9: Para llevar a cabo robos a otros usuarios es obligatorio portar una bandana visible durante la acción.</li> 
+      </ul>
+ </div>
+      <div class="page hidden" id="page-2">
+           <h2 style="text-align:center;">TRANSITO Y TRANSPORTE</h2>
+        <h3> Pagina 3:</h3>
+        <ul>
+        <li>1: No está permitido usar armas para detener vehículos, salvo en casos de defensa personal. El uso de armas para este fin será considerado no roleplay (NIP).</li>
+
+        <li>2: Antes de remolcar un vehículo a los patios, se deben realizar al menos 3 avisos mediante anuncio global al propietario del vehículo, especialmente si está en zona segura (ZS).</li>
+
+        <li>3: Está prohibido colocar cepos a vehículos pertenecientes a departamentos oficiales como EJC, Policía (PD) y SURA.</li>
+
+        <li>4: Los vehículos ubicados dentro de propiedades privadas o casas no serán llevados a patios; únicamente se remolcarán aquellos que estén estacionados en la acera o calle.</li> 
+
+        <li>5: Es obligatorio realizar el roleo completo de subir, colocar el cepo y bajar del vehículo. La omisión será sancionada como powergaming nivel 2 (PG2).</li> 
+
+        <li>6: Todo vehículo involucrado en actividades ilegales debe ser inmovilizado mediante cepo.</li>
+
+        <li>7: Está prohibido retirar cepos de vehículos sin autorización; hacerlo será considerado corrupción y sancionado con ban de 1 día.</li>
+
+        <li>8: Las ganancias obtenidas por multas o cepos deben ser distribuidas entre impuestos y los miembros del departamento de tránsito.</li>
+
+        <li>9: El personal de tránsito debe mantener en todo momento su uniforme y placa visibles mientras estén en servicio.</li>
+
+        <li>10: Está prohibido realizar cualquier acto ilegal estando fuera de servicio.</li>
+      </ul>
+      </div>
+      <div class="page hidden" id="page-3">
+         <h2 style="text-align:center;">SURA EPS</h2>
+        <h3> Pagina 4:</h3>
+        <ul>
+          <li>1: Los miembros de Sura EPS deben portar siempre el uniforme completo y la placa visible mientras estén en servicio (eyo).</li>
+
+          <li>2: La atención médica debe darse en primera instancia a las facciones departamentales.</li>
+
+          <li>3: Durante un enfrentamiento armado, no está permitido intervenir con asistencia médica; deberán esperar a que finalice el conflicto y seguir las instrucciones del bando vencedor.</li> 
+
+          <li>4: No se atenderán llamados médicos fuera de las zonas designadas para rol (Zonas de Rol). En estos casos, el paciente deberá solicitar la intervención de un miembro del STAFF.</li>
+
+          <li>5: Si un médico atiende a un civil involucrado en un rol ilegal, no podrá proporcionarle ayuda que beneficie su situación dentro del rol; de hacerlo, será expulsado de la facción.</li> 
+
+          <li>6: Se debe permitir la presencia de un médico de combate asignado a PD y EJC, quien deberá contar con la capacitación adecuada (prácticas, instrucciones o comisiones). Este médico de combate no está autorizado para realizar curaciones o resucitar durante tiroteos.</li>
+
+          <li>7: Está prohibido portar armas de cualquier tipo. En caso de infringir esta norma, la policía procederá con el arresto y la fiscalía abrirá investigación contra el implicado, quien además será expulsado de la facción.</li>
+
+          <li>8: Los procedimientos médicos complejos o de alto riesgo (como borrar huellas, implantar dispositivos, etc.) deben ser roleados de manera lógica y extensa, asegurando coherencia en el desarrollo del rol.</li>
+
+          <li>9: Ningún miembro podrá realizar actos ilegales mientras se encuentre fuera de servicio.</li>
+           </ul>
+      </div>
+     <div class="page hidden" id="page-3">
+         <h2 style="text-align:center;">POLICIA NACIONAL Y EJERCITO COLOMBIANO</h2>
+        <h3> Pagina 5:</h3>
+        <ul>
+        <li> 1: Para postularse como policía, el jugador no debe tener órdenes de captura activas.</li>
+
+        <li> 2: El uso de uniformes y ropa oficial está prohibido fuera de servicio.</li>
+
+        <li> 3: Fuera de servicio, únicamente se permite portar la Desert Eagle (DK) para defensa personal.</li>
+
+        <li> 4: Las armas como MP5 y DK solo podrán usarse para tareas específicas como pinchar llantas, no para combate general.</li>
+
+        <li> 5: El /tazer no podrá usarse cuando el objetivo esté en el agua.</li>
+
+        <li> 6: La cantidad máxima de miembros permitidos en la facción es de 40.</li>
+
+        <li> 7: Cuando un miembro decida retirarse, deberá entregar su dotación a un general o eliminarla. El líder puede realizar un PK (borrar la memoria del jugador en la facción).</li>
+
+        <li> 8: El tiempo máximo de encarcelamiento será de 60 minutos.</li>
+
+        <li> 9: Solo el Director de Policía tiene la autoridad para declarar alerta roja en la ciudad, que permite usar la fuerza contra cualquier persona en las calles durante 30 minutos.</li>
+
+        <li> 10: Durante persecuciones, el personal policial o militar no podrá abrir fuego salvo que el otro bando inicie disparos primero.</li>
+
+       <li> 11: Para ingresar a una zona roja durante una persecución, debe haber un mínimo de 4 oficiales entre Policía y Ejército, todos realizando el entorno correspondiente.</li>
+
+       <li> 12: En casos de desmantelamiento de mafias o bandas, es necesaria la autorización de un CEO o superior, la cual debe solicitarse mediante ticket de bandas.</li>
+
+       <li> 13: Tras el desmantelamiento, las propiedades serán expropiadas por la Fiscalía General de la Nación (CEOs), y el 20% del dinero recuperado y valor de vehículos será repartido entre PD y EJC que realizaron la investigación.</li>
+
+       <li> 14: El líder de Policía y el líder del Ejército son responsables de gestionar los pagos y la administración de sus miembros.</li>
+
+       <li> 15: Está terminantemente prohibido cometer actos ilegales mientras se esté fuera de servicio.</li>
+
+       <li> 16: El uso de vehículos blindados como FBI Truck, S.W.A.T o Enforcer está restringido a situaciones de alerta roja, roles especiales, o eventos aprobados como robos a banco o allanamientos; no se permite su uso en actividades como ataques a fábricas ilegales.</li>
+
+       <li> 17: Solo existen dos Hydra en la ciudad: uno destinado a ataques y otro a reconocimiento.</li>
+
+       <li> 18: El Hydra es exclusivo para operaciones especiales del Ejército Nacional, tales como ataques a objetivos estratégicos o como avión de reconocimiento para recolectar información visual.</li>
+
+       <li> 19: El Hunter se utiliza exclusivamente en operaciones especiales, secuestros, reconocimientos de zonas o ataques a bases de facciones, con el mismo propósito que el Hydra. Durante secuestros, el uso de la ametralladora del Hunter está permitido solo en caso de ataque.</li>
+
+       <li> 20: Se permiten ciertos actos de corrupción limitados: maltrato, insultos, liberación de prisioneros y sobornos de hasta 50 millones, únicamente para rangos desde Sargento Mayor en adelante. Cualquier otra forma de corrupción conllevará un baneo de 120 horas.</li>
+
+       <li> 21: Para comunicarse mediante /an es obligatorio rolear desde las HQ y pertenecer a las divisiones DIJIN o de investigación del Ejército.</li>
+
+       <li> 22: En apelaciones de advertencias solo pueden asistir el Director General (dueño) y un líder representante; la entrada de terceros requiere autorización del staff encargado y no podrá ser apelada, ni siquiera por miembros del staff involucrados.</li>
+       </ul>
+      </div>
+       <div class="page hidden" id="page-3">
+         <h2 style="text-align:center;">DIAN</h2>
+        <h3> Pagina 6:</h3>
+        <ul>
+        <li>1: A diferencia de otras facciones, la DIAN no participa activamente en roles dentro del servidor, por lo que cuenta con un reglamento más sencillo y reducido en comparación con las demás.</li>
+
+        <li>2: Los tiempos y modalidades para el cobro de impuestos serán definidos y anunciados exclusivamente por el encargado actual de la facción.</li>
+
+        <li>3: En Trevel, la DIAN es la facción responsable de administrar el cobro de impuestos a las demás facciones presentes en la ciudad, ayudando así a mantener la estabilidad y el equilibrio económico del servidor. Esta facción opera de manera distinta a las demás, pues su administración está en manos de un miembro designado, que puede ser parte del STAFF o un civil asignado.</li>
+         </ul>
+      </div>
+        <div class="page hidden" id="page-4">
+         <h2 style="text-align:center;">TIEMPO DE BANEOS</h2>
+        <h3> Pagina 7:</h3>
+          <li> 1: Cualquier tipo de rol sensible, incómodo, sexual o acoso: 3 días (72 horas).</li> 
+
+          <li> 2: Discriminación o xenofobia: 1 día (48 horas).</li> 
+
+          <li> 3: Conducta tóxica en Discord o dentro del juego (IC): 1 día (24 horas).</li> <li>4: Ofensas masivas dirigidas al equipo administrativo: 3 días (72 horas).</li>
+
+          <li> 4: Insultos masivos hacia el servidor: baneo permanente.</li>
+
+          <li> 5: Ofensas masivas dirigidas al equipo administrativo: 3 días (72 horas).</li> 
+
+          <li> 6: Venta de objetos dentro del juego (IC) a cambio de dinero fuera del juego (OOC): baneo permanente.</li> 
+
+          <li> 7: Explotar un error (bug) del servidor y no reportarlo: baneo permanente.</li>
+
+           <li> 8: Explotar un bug menor del servidor: 5 días (120 horas).</li> 
+
+           <li> 9: No cancelar algún servicio público (ejemplo: luz, agua): 5 horas.</li> 
+
+           <li> 10: Interferir con la dinámica del servidor (IDS): 1 día (24 horas).</li> 
+
+           <li> 11: Evadir el rol (ER): 3 días (72 horas).</li> 
+
+            <li> 12: Acumulación de 5 sanciones dentro del juego (IC): 1 día (24 horas).</li> 
+
+            <li> 13: Acumulación de 7 sanciones IC: 2 días (48 horas).</li>
+
+            <li> 14: Acumulación de 10 sanciones IC: 3 días (72 horas).</li>
+
+            <li> 15: Optar por sanción para evitar continuar el rol: 2 días (48 horas).</li>
+
+            <li> 16: Poseer armas con munición que supere el límite permitido por slot: baneo permanente.</li>
+
+            <li> 17: Utilizar cheats o archivos que otorguen ventaja sobre otros jugadores: baneo permanente.</li>
+
+            <li> 18: Realizar spam: baneo permanente.</li>
+
+            <p> 19: Publicar contenido NSFW o inapropiado: baneo permanente.</p>
+          </div>
+          <div class="page hidden" id="page-4">
+          <h2 style="text-align:center;">TENGA EN CUENTA QUE</h2>
+          <h3> Pagina 8:</h3>
+          <li>1: Cualquier violación a la normativa puede acarrear baneo, sanción, advertencia faccional, advertencia de staff o expulsión, sin excepciones.</li>
+
+          <li>2: Acoso, rol inapropiado o contenido sensible:advertencia faccional o sanción de 24-72 horas, dependiendo del contexto y repetición de la infracción.</li>
+
+          <li>3: Discriminación, xenofobia u ofensas masivas: sanción inmediata de 24 horas o baneo moderado si persiste (ejemplo: segundo caso = baneo de 3 días).</li>
+
+          <li>4: Conducta tóxica en Discord o IC (dentro del rol): advertencia de staff o sanción de 12-48 horas. Repetirlo incrementa el castigo.</li>
+
+          <li>5: Ofensas dirigidas a staff o equipo de administración: baneo automático de 72 horas. Si es intencionado o reciente, se activa baneo permanente.</li>
+
+          <li>6: Spam, publicidad no permitida o contenido NSFW: baneo inmediato de 3-5 días. En casos reincidentes, se activa expulsión sin reintegro.</li>
+
+          <li>7: Uso de hacks, glitches ilegales o ventajas no autorizadas: expulsión inmediata sin apelación. El jugador es bloqueado del sistema interno.</li>
+
+          <li>8: Negligencia en roles clave (ej.: no cumplir responsabilidad como líder, médico, etc.): sanción de 24 horas. Si afecta la dinámica del servidor, se multiplica el castigo.</li>
+
+          <li>9: Evadir el rol o no seguir protocolos básicos (ej.: no cancelar suministros):advertencia de staff. Si persiste, se activa sanción de 12 horas.</li>
+
+          <li>10: Acumulación de 3 sanciones dentro de 30 días: baneo automático de 5 días. 5 sanciones en 60 días = expulsión (sin apelación).</li>
+
+          <li>11: Utilizar dinero real en IC (monetización ilegal):bancarrota inmediata en el servidor y baneo de 7 días sin apelación.</li>
+
+          <li>12: Publicar en canal general lo que debe ser reportado solo a staff: advertencia de staff y sanción
+          de hasta 24 horas si persiste.</li>
+
+          <li>13: No colaborar en emergencias o crisis server (ej.: ataque zombie, fallo de sistema): baneo automático de 3 días. Si afecta la estabilidad, se multiplica por 2.</li>
+
+          <p style="font-weight:bold;">⚠️ NORMATIVA SUJETA A CAMBIOS</p>
+
+          <p>Los cambios pueden ser introducidos según la dinámica del servidor o por ajustes en la política del juego. Es tu responsabilidad revisarla regularmente y mantenerse informado.</p>
+
+          <p style="font-weight:bold;">✅ Normativa aprobada por:</p>
+
+          <ul>
+
+          <li>La Cúpula de STAFF.</li>
+
+          <li>El Propietario: <strong>Juan Arenas y Natik Games</strong>.</li>
+
+          </ul>
+
+          <p>👉 Si tienes sugerencias para la normativa, escríbelas con justificación válida y propuesta concreta. Sin razones lógicas, la solicitud será ignorada.</p>
+      </div>
+      </div>
+       <div class="book-controls">
+      <button id="prevPage" aria-label="Página anterior">&laquo; Anterior</button>
+      <button id="nextPage" aria-label="Página siguiente">Siguiente &raquo;</button>
+    </div>
+  </div>
+
+  <div id="comandos" class="panel">
+    <h2 style="text-align:center;">Comandos Principales</h2>
+    <p>
+      /DO → Describe el entorno o situación, siempre de forma neutral.<br />
+      /ME → Describe acciones que tu personaje realiza.<br />
+      /B → Chat fuera de rol para aclaraciones rápidas.<br />
+      /DUDA → Canal para hacer preguntas a la administración.
+    </p>
+  </div>
+
+  <div id="creadores" class="panel">
+  <h2 style="text-align:center;">Creadores</h2>
+  <div class="creadores-grid">
+    <div class="creador-card">
+      <h3>Juan Arenas</h3>
+      <p class="rol">Programador</p>
+    </div>
+    <div class="creador-card">
+      <h3>Natik Games</h3>
+      <p class="rol">Inversionista</p>
+    </div>
+</div>
+
+  <div
+    id="discord-btn"
+    onclick="window.open('https://discord.gg/KX7x5VWzU2', '_blank')"
+    title="Únete a nuestro Discord"
+  >
+    <i class="fab fa-discord"></i> Únete a nuestro Discord
+  </div>
+
+<script>
+  function mostrar(id) {
+    document.querySelectorAll(".panel").forEach((panel) => {
+      panel.style.display = "none";
+    });
+    const panel = document.getElementById(id);
+    if (panel) {
+      panel.style.display = "block";
+    }
+  }
+
+  mostrar("bienvenida");
+
+  const pages = document.querySelectorAll(".book .page");
+  let currentPage = 0;
+  let isTransitioning = false;
+
+  const prevBtn = document.getElementById("prevPage");
+  const nextBtn = document.getElementById("nextPage");
+
+  function updateButtons() {
+    prevBtn.disabled = currentPage === 0;
+    nextBtn.disabled = currentPage === pages.length - 1;
+  }
+
+  function initPages() {
+    pages.forEach((page, idx) => {
+      if (idx === 0) {
+        page.classList.remove("hidden");
+        page.style.opacity = "1";
+        page.style.zIndex = 2;
+        page.style.visibility = "visible";
+      } else {
+        page.classList.add("hidden");
+        page.style.opacity = "0";
+        page.style.zIndex = 1;
+        page.style.visibility = "hidden";
+      }
+    });
+    currentPage = 0;
+    updateButtons();
+  }
+
+  function showPage(index) {
+    if (isTransitioning || index === currentPage || index < 0 || index >= pages.length)
+      return;
+
+    isTransitioning = true;
+
+    const current = pages[currentPage];
+    const next = pages[index];
+
+    // Paso 1: Desvanecer página actual
+    current.style.opacity = "0";
+
+    setTimeout(() => {
+      // Ocultar página actual
+      current.classList.add("hidden");
+      current.style.zIndex = 1;
+      current.style.visibility = "hidden";
+
+      // Preparar y mostrar siguiente página
+      next.classList.remove("hidden");
+      next.style.zIndex = 2;
+      next.style.visibility = "visible";
+
+      // Forzar reflow para reiniciar transición
+      void next.offsetWidth;
+
+      // Paso 2: Aparecer página nueva
+      next.style.opacity = "1";
+
+      setTimeout(() => {
+        currentPage = index;
+        updateButtons();
+        isTransitioning = false;
+      }, 400);
+    }, 400);
+  }
+
+  prevBtn.addEventListener("click", () => {
+    if (currentPage > 0) {
+      showPage(currentPage - 1);
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (currentPage < pages.length - 1) {
+      showPage(currentPage + 1);
+    }
+  });
+
+  initPages();
+</script>
+</body>
+</html>
